@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Bed, Bath, Square, MapPin, PlayCircle, Heart } from "lucide-react";
 import { useState } from "react";
+import { useSavedProperties } from "@/context/SavedPropertiesContext";
 
 export interface Property {
   id: string;
@@ -19,7 +20,9 @@ export interface Property {
 
 export default function PropertyCard({ property, onTourClick }: { property: Property; onTourClick?: () => void }) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
+  const { isSaved, toggleSaveProperty } = useSavedProperties();
+  
+  const liked = isSaved(property.id);
 
   return (
     <motion.div 
@@ -38,10 +41,10 @@ export default function PropertyCard({ property, onTourClick }: { property: Prop
         </div>
         
         <button 
-          onClick={(e) => { e.stopPropagation(); setIsLiked(!isLiked); }}
+          onClick={(e) => { e.stopPropagation(); toggleSaveProperty(property); }}
           className="absolute top-4 right-4 z-10 p-2 rounded-full bg-background/50 backdrop-blur-md hover:bg-background/80 transition-colors"
         >
-          <Heart className={`h-5 w-5 ${isLiked ? "fill-red-500 text-red-500" : "text-foreground"}`} />
+          <Heart className={`h-5 w-5 ${liked ? "fill-red-500 text-red-500" : "text-foreground"}`} />
         </button>
 
         {property.hasVirtualTour && (
@@ -65,7 +68,7 @@ export default function PropertyCard({ property, onTourClick }: { property: Prop
         </div>
       </div>
 
-      <div className="p-5 flex flex-col gap-3">
+      <div className="p-4 sm:p-5 flex flex-col gap-3">
         <div>
           <h3 className="text-lg font-bold text-foreground line-clamp-1 group-hover:text-primary transition-colors">{property.title}</h3>
           <p className="flex items-center text-sm text-foreground/60 mt-1">
@@ -76,16 +79,16 @@ export default function PropertyCard({ property, onTourClick }: { property: Prop
 
         <div className="h-[1px] w-full bg-border my-2"></div>
 
-        <div className="flex items-center justify-between text-foreground/70 text-sm">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between text-foreground/70 text-xs sm:text-sm">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <Bed className="h-4 w-4 shrink-0" />
             <span className="font-medium">{property.beds}</span>
           </div>
-          <div className="flex flex-1 justify-center items-center gap-1.5 border-x border-border/50 px-2 mx-2">
+          <div className="flex flex-1 justify-center items-center gap-1 sm:gap-1.5 border-x border-border/50 px-1 mx-1 sm:px-2 sm:mx-2">
             <Bath className="h-4 w-4 shrink-0" />
             <span className="font-medium">{property.baths}</span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <Square className="h-4 w-4 shrink-0" />
             <span className="font-medium">{property.sqft.toLocaleString()} <span className="text-[10px] opacity-70">sqft</span></span>
           </div>

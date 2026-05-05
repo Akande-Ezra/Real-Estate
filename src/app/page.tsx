@@ -11,7 +11,8 @@ export default function Home() {
   const [isTourOpen, setIsTourOpen] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState<string>("");
 
-  const recentListings = mockProperties.slice(0, 4);
+  // Sort properties by price descending to show the most valuable ones
+  const topValuedListings = [...mockProperties].sort((a, b) => b.price - a.price).slice(0, 4);
 
   const stats = [
     { label: "Total Revenue", value: "$4.2M", icon: ArrowUpRight, color: "text-emerald-500", bg: "bg-emerald-500/10" },
@@ -66,11 +67,11 @@ export default function Home() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Recent Listings</h2>
+            <h2 className="text-xl font-bold">Premium Listings</h2>
             <button className="text-sm font-medium text-primary hover:text-primary/80 transition-colors">View all</button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {recentListings.map((prop, i) => (
+            {topValuedListings.map((prop, i) => (
               <motion.div
                 key={prop.id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -102,7 +103,7 @@ export default function Home() {
                     animate={{ height: `${height}%` }}
                     transition={{ delay: 0.5 + (i * 0.1), type: "spring" }}
                   >
-                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-popover text-foreground border border-border text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-sm z-10 w-max">
+                    <div className={`absolute -top-8 ${i === 0 ? 'left-0' : i === 6 ? 'right-0' : 'left-1/2 -translate-x-1/2'} bg-popover text-foreground border border-border text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-sm z-10 w-max`}>
                       {height}k views
                     </div>
                   </motion.div>

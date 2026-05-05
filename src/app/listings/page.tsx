@@ -11,6 +11,9 @@ export default function ListingsPage() {
   const [isTourOpen, setIsTourOpen] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState<string>("");
 
+  // Sort properties from lowest to highest price
+  const sortedProperties = [...mockProperties].sort((a, b) => a.price - b.price);
+
   const handleTourClick = (title: string) => {
     setSelectedProperty(title);
     setIsTourOpen(true);
@@ -26,19 +29,19 @@ export default function ListingsPage() {
       <AdvancedSearch />
 
       <div className="flex items-center justify-between mt-4">
-        <h2 className="text-xl font-semibold">Showing {mockProperties.length} results</h2>
+        <h2 className="text-xl font-semibold">Showing {sortedProperties.length} results</h2>
         <div className="flex gap-2">
-          <select className="bg-card border border-border outline-none rounded-lg px-3 py-2 text-sm font-medium focus:border-primary transition-colors cursor-pointer">
-            <option>Sort by: Recommended</option>
-            <option>Price: Low to High</option>
-            <option>Price: High to Low</option>
-            <option>Newest Matches</option>
+          <select className="bg-card border border-border outline-none rounded-lg px-3 py-2 text-sm font-medium focus:border-primary transition-colors cursor-pointer" defaultValue="low-to-high">
+            <option value="recommended">Sort by: Recommended</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+            <option value="newest">Newest Matches</option>
           </select>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-        {mockProperties.map((prop, i) => (
+        {sortedProperties.map((prop, i) => (
           <motion.div
             key={prop.id}
             initial={{ opacity: 0, y: 20 }}
